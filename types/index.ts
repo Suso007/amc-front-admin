@@ -471,3 +471,68 @@ export interface ProposalItemUpdateInput {
     amount?: number;
 }
 
+// ============================================
+// Service Card
+// ============================================
+
+export interface ServiceCard {
+    id: number;
+    serviceNo: string;
+    serviceDate: string;
+    customerId: number;
+    locationId: number;
+    productId: number;
+    manualServiceNo?: string | null;
+    address?: string | null;
+    deviceSrlNo?: string | null;
+    qty?: number | null;
+    complaintDesc?: string | null;
+    customerRemark?: string | null;
+    contactDetails?: string | null;
+    attendedBy?: string | null;
+    startTime?: string | null;
+    endTime?: string | null;
+    srvImage?: string | null;
+    customer?: CustomerMaster;
+    location?: CustomerLocation | null;
+    product?: Product;
+}
+
+export interface ServiceCardInput {
+    serviceNo: string;
+    serviceDate: string;
+    customerId: number;
+    locationId: number;
+    productId: number;
+    manualServiceNo?: string;
+    address?: string;
+    deviceSrlNo?: string;
+    qty?: number;
+    complaintDesc?: string;
+    customerRemark?: string;
+    contactDetails?: string;
+    attendedBy?: string;
+    startTime?: string;
+    endTime?: string;
+    srvImage?: string;
+}
+
+export interface ServiceCardUpdateInput {
+    serviceNo?: string;
+    serviceDate?: string;
+    customerId?: number;
+    locationId?: number;
+    productId?: number;
+    manualServiceNo?: string;
+    address?: string;
+    deviceSrlNo?: string;
+    qty?: number;
+    complaintDesc?: string;
+    customerRemark?: string;
+    contactDetails?: string;
+    attendedBy?: string;
+    startTime?: string;
+    endTime?: string;
+    srvImage?: string;
+}
+

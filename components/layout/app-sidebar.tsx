@@ -12,6 +12,7 @@ import {
     FileText,
     Settings,
     User,
+    FileArchiveIcon
 } from 'lucide-react';
 
 import {
@@ -57,6 +58,11 @@ const menuItems = [
         title: 'Invoices',
         href: '/invoices',
         icon: FileText,
+    },
+    {
+        title: 'Service Card',
+        href: '/service-cards',
+        icon: FileArchiveIcon,
     },
 ];
 

@@ -708,3 +708,101 @@ export const GET_EMAIL_RECORD = gql`
     }
   }
 `;
+
+// ============================================
+// Service Card Queries
+// ============================================
+
+export const GET_SERVICE_CARDS = gql`
+  query GetServiceCards($page: Int, $limit: Int, $search: String, $customerId: Int, $locationId: Int, $productId: Int) {
+    serviceCards(page: $page, limit: $limit, search: $search, customerId: $customerId, locationId: $locationId, productId: $productId) {
+      data {
+        id
+        serviceNo
+        serviceDate
+        customerId
+        locationId
+        productId
+        manualServiceNo
+        address
+        deviceSrlNo
+        qty
+        complaintDesc
+        customerRemark
+        contactDetails
+        attendedBy
+        startTime
+        endTime
+        srvImage
+        customer {
+          id
+          name
+        }
+        location {
+          id
+          displayName
+        }
+        product {
+          id
+          name
+          model
+          brand {
+            id
+            name
+          }
+        }
+      }
+      pagination {
+        page
+        limit
+        total
+        totalPages
+      }
+    }
+  }
+`;
+
+export const GET_SERVICE_CARD = gql`
+  query GetServiceCard($id: Int!) {
+    serviceCard(id: $id) {
+      id
+      serviceNo
+      serviceDate
+      customerId
+      locationId
+      productId
+      manualServiceNo
+      address
+      deviceSrlNo
+      qty
+      complaintDesc
+      customerRemark
+      contactDetails
+      attendedBy
+      startTime
+      endTime
+      srvImage
+      customer {
+        id
+        name
+      }
+      location {
+        id
+        displayName
+      }
+      product {
+        id
+        name
+        model
+        brand {
+          id
+          name
+        }
+        category {
+          id
+          name
+        }
+      }
+    }
+  }
+`;

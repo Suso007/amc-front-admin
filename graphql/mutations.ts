@@ -572,3 +572,87 @@ export const SEND_PROPOSAL_EMAIL = gql`
     }
   }
 `;
+
+// ============================================
+// Service Card Mutations
+// ============================================
+
+export const CREATE_SERVICE_CARD = gql`
+  mutation CreateServiceCard($input: ServiceCardInput!) {
+    createServiceCard(input: $input) {
+      id
+      serviceNo
+      serviceDate
+      customerId
+      locationId
+      productId
+      manualServiceNo
+      address
+      deviceSrlNo
+      qty
+      complaintDesc
+      customerRemark
+      contactDetails
+      attendedBy
+      startTime
+      endTime
+      srvImage
+      customer {
+        id
+        name
+      }
+      location {
+        id
+        displayName
+      }
+      product {
+        id
+        name
+        model
+      }
+    }
+  }
+`;
+
+export const UPDATE_SERVICE_CARD = gql`
+  mutation UpdateServiceCard($id: Int!, $input: ServiceCardUpdateInput!) {
+    updateServiceCard(id: $id, input: $input) {
+      id
+      serviceNo
+      serviceDate
+      customerId
+      locationId
+      productId
+      manualServiceNo
+      address
+      deviceSrlNo
+      qty
+      complaintDesc
+      customerRemark
+      contactDetails
+      attendedBy
+      startTime
+      endTime
+      srvImage
+      customer {
+        id
+        name
+      }
+      location {
+        id
+        displayName
+      }
+      product {
+        id
+        name
+        model
+      }
+    }
+  }
+`;
+
+export const DELETE_SERVICE_CARD = gql`
+  mutation DeleteServiceCard($id: Int!) {
+    deleteServiceCard(id: $id)
+  }
+`;
